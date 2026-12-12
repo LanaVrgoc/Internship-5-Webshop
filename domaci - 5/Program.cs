@@ -67,7 +67,7 @@
                         AddProduct(products);
                         break;
                     case 3:
-                        //FindProduct(products);
+                        FindProduct(products);
                         break;
                     case 4:
                         return;
@@ -110,6 +110,71 @@
                 choiceCategory = ReadIntegerNumber(message);
             }
             return (Category)(choiceCategory - 1);
+        }
+        static void FindProduct(List<Product> products)
+        {
+            Console.WriteLine("1 - Pretraživanje po id-ju\n2 - Pretraživanje po nazivu\n3 - Pretraživanje po kategoriji");
+            int choice = ReadIntegerNumber("Odaberite");
+            switch (choice)
+            {
+                case 1:
+                    FindById(products);
+                    break;
+                case 2:
+                    FindByName(products);
+                    break;
+                case 3:
+                    FindByCategory(products);
+                    break;
+                default:
+                    Console.WriteLine("Krivi unos");
+                    break;
+            }
+        }
+        static void FindById(List<Product> products)
+        {
+            int id = ReadIntegerNumber("Unesite id");
+            bool check = false;
+            foreach (var product in products)
+            {
+                if (product.Id == id)
+                {
+                    product.Print();
+                    check = true;
+                }
+            }
+            if (!check)
+                Console.WriteLine("Nije nadeno!");
+        }
+        static void FindByName(List<Product> products)
+        {
+            string name = ReadText("Unesite naziv");
+            bool check = false;
+            foreach (var product in products)
+            {
+                if (product.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+                {
+                    product.Print();
+                    check = true;
+                }
+            }
+            if (!check)
+                Console.WriteLine("Nije nadeno!");
+        }
+        static void FindByCategory(List<Product> products)
+        {
+            Category category = InputCategory("Unesite kategoriju(1 - Elektronika, 2 - Periferija, 3 - Software, 4 - Ostalo)");
+            bool check = false;
+            foreach (var product in products)
+            {
+                if (product.CategoryName == category)
+                {
+                    product.Print();
+                    check = true;
+                }
+            }
+            if (!check)
+                Console.WriteLine("Nije nadeno!");
         }
     }
 }
