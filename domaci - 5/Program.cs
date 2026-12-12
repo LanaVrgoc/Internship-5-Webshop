@@ -10,6 +10,7 @@
             AddData(products, customers, orders);
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\nIZBORNIK APLIKACIJE\n\n1 - Proizvodi\n2 - Narudzbe\n3 - Izlaz iz programa\n");
                 int choice = ReadIntegerNumber("Odaberite");
 
@@ -78,6 +79,19 @@
                 { products[8], 5 }
             }));
         }
+        static bool Confirm(string question)
+        {
+            while (true)
+            {
+                string answer = ReadText(question + " (y/n)");
+                if (answer.ToLower() == "y")
+                    return true;
+                else if (answer.ToLower() == "n")
+                    return false;
+                else
+                    return false;
+            }
+        }
         static string ReadText(string message)
         {
             Console.Write(message + ": ");
@@ -103,6 +117,7 @@
         }
         static void ShowProductMenu(List<Product> products)
         {
+            Console.Clear();
             while (true)
             {
                 Console.WriteLine("\nPROIZVODI\n1 - Prikaz svih proizvoda\n2 - Dodavanje proizvoda\n3 - Pretrazivanje proizvoda\n4 - Povratak na prethodni izbornik");
@@ -147,9 +162,16 @@
             while (available < 0)
                 available = ReadIntegerNumber("Količina ne može biti negativna. Na stanju");
 
-            Product NewProduct = new Product(name, categoryName, price, available);
-
-            products.Add(NewProduct);
+            if (Confirm("Jeste li sigutni da želite dodati korisnika?"))
+            {
+                Product NewProduct = new Product(name, categoryName, price, available);
+                products.Add(NewProduct);
+                Console.WriteLine("Korisnik je dodan");
+            }
+            else
+            {
+                Console.WriteLine("Korisnik nije dodan");
+            }            
         }
         static Category InputCategory(string message)
         {
@@ -226,11 +248,9 @@
             if (!check)
                 Console.WriteLine("Nije nadeno!");
         }
-
-
-
         static void ShowOrderMenu(List<Order> orders, List<Customer> customers, List<Product> products)
         {
+            Console.Clear();
             while (true)
             {
                 Console.WriteLine("\nNARUDŽBE\n1 - Prikaz svih narudžbi\n2 - Dodavanje narudžbi\n3 - Promjena statusa narudžbe\n4 - Povratak na prethodni izbornik");

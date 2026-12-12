@@ -1,17 +1,28 @@
-﻿class Customer
+﻿class Customer : Entity
 {
-    private static int lastId = 0;
-    public int Id { get; }
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
+    public string FirstName { get; private set; }
+    public string LastName { get; private set; }
 
     public Customer(string firstName, string lastName)
     {
-        Id = ++lastId;
+        ValidateName(firstName);
+        ValidateName(lastName);
         FirstName = firstName;
         LastName = lastName;
     }
-    public void Print()
+
+    public void ValidateName(string name)
+    {
+        if (name == "")
+            throw new ArgumentException($"Ime ne smije biti prazno");
+
+        foreach (char c in name)
+        {
+            if (!char.IsLetter(c))
+                throw new ArgumentException($"Ime može sadržavati samo slova");
+        }
+    }
+    public  override void Print()
     {
         Console.WriteLine($"[{Id}] {FirstName} {LastName}");
     }

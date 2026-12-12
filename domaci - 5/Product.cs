@@ -1,10 +1,8 @@
 ﻿enum Category { Elektronika, Periferija, Software, Ostalo }
 
-class Product
+class Product : Entity
 {
-    private static int lastId = 0;
-    public int Id { get; set; }
-    public string Name { get; set; }
+    public string Name { get; private set; }
     public Category CategoryName { get; private set; }
     public double Price { get; private set; }
     public int Available { get; private set; }
@@ -13,15 +11,14 @@ class Product
     {
         if (price <= 0) throw new ArgumentException("Cijena mora biti veća od 0");
         if (available < 0) throw new ArgumentException("Količina na stanju ne može biti negativna");
-        lastId++;
-        Id = lastId;
+        if (name == "") throw new ArgumentException("Ime ne može biti prazno");
         Name = name;
         CategoryName = categoryName;
         Price = price;
         Available = available;
     }
 
-    public void Print()
+    public override void Print()
     {
         Console.WriteLine($"[{Id}] {Name} | {CategoryName} | {Price} EUR | na stanju: {Available}");
     }

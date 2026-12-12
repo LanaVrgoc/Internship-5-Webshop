@@ -1,20 +1,17 @@
 ﻿enum OrderStatus { Obrada, Poslano, Dostavljeno, Otkazano }
 
-class Order
+class Order : Entity
 {
-    private static int lastId = 0;
-    public int Id { get; }
     public Customer Customer { get; set; }
     public Dictionary<Product, int> Items { get; set; }
     public DateTime Date { get; private set; }
-    public OrderStatus Status { get; set; }
+    public OrderStatus Status { get; private set; }
     public Order(Customer customer, Dictionary<Product, int> items)
     {
         foreach (var item in items)
         {
             item.Key.RemoveAmount(item.Value);
         }
-        Id = ++lastId;
         Customer = customer;
         Items = items;
         Date = DateTime.Today;
@@ -40,7 +37,7 @@ class Order
         }
         Status = newStatus;
     }
-    public void Print()
+    public override void Print()
     {
         double totalPrice = TotalPrice();
         string status = Status.ToString();
