@@ -25,4 +25,15 @@ class Product
     {
         Console.WriteLine($"[{Id}] {Name} | {CategoryName} | {Price} EUR | na stanju: {Available}");
     }
+
+    public void RemoveAmount(int quantity)
+    {
+        if (quantity <= 0 || quantity > Available) throw new ArgumentException("Nedovoljno na stanju");
+        Available -= quantity;
+    }
+    public void AddAmount(int quantity)
+    {
+        if (quantity <= 0) throw new ArgumentException("Kriva količina");
+        Available += quantity;
+    }
 }

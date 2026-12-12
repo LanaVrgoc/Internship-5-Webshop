@@ -7,7 +7,7 @@
         static List<Order> orders = new List<Order>();
         static void Main()
         {
-            customers.Add(new Customer("Ana", "Anić"));
+            AddData(products, customers, orders);
             while (true)
             {
                 Console.WriteLine("\nIZBORNIK APLIKACIJE\n\n1 - Proizvodi\n2 - Narudzbe\n3 - Izlaz iz programa\n");
@@ -29,7 +29,55 @@
                 }
             }
         }
+        static void AddData(List<Product> products, List<Customer> customers, List<Order> orders)
+        {
+            products.Add(new Product("Tipkovnica", Category.Periferija, 23.50, 12));
+            products.Add(new Product("Miš", Category.Periferija, 14.99, 30));
+            products.Add(new Product("Monitor", Category.Elektronika, 179.90, 8));
+            products.Add(new Product("Prijenosno računalo", Category.Elektronika, 749.00, 5));
+            products.Add(new Product("Slušalice", Category.Periferija, 39.95, 17));
+            products.Add(new Product("Web kamera", Category.Periferija, 45.00, 0));
+            products.Add(new Product("Antivirusni program", Category.Software, 29.99, 100));
+            products.Add(new Product("Uredski paket", Category.Software, 99.00, 50));
+            products.Add(new Product("USB kabel", Category.Ostalo, 5.49, 75));
+            products.Add(new Product("Podloga za miša", Category.Ostalo, 7.90, 22));
 
+            customers.Add(new Customer("Ana", "Anić"));
+            customers.Add(new Customer("Ivan", "Ivić"));
+            customers.Add(new Customer("Petra", "Petrić"));
+            customers.Add(new Customer("Marko", "Marković"));
+            customers.Add(new Customer("Luka", "Horvat"));
+
+            orders.Add(new Order(customers[0], new Dictionary<Product, int>
+            {
+                { products[1], 2 },
+                { products[2], 1 }
+            }));
+
+            orders.Add(new Order(customers[1], new Dictionary<Product, int>
+            {
+                { products[0], 1 },
+                { products[9], 1 }
+            }));
+
+            orders.Add(new Order(customers[2], new Dictionary<Product, int>
+            {
+                { products[3], 1 },
+                { products[1], 1 },
+                { products[7], 1 }
+            }));
+
+            orders.Add(new Order(customers[3], new Dictionary<Product, int>
+            {
+                { products[4], 2 }
+            }));
+
+            orders.Add(new Order(customers[4], new Dictionary<Product, int>
+            {
+                { products[6], 3 },
+                { products[8], 5 }
+            }));
+        }
         static string ReadText(string message)
         {
             Console.Write(message + ": ");
@@ -197,7 +245,7 @@
                         AddOrder(orders, customers, products);
                         break;
                     case 3:
-                        //ChangeStatus(orders);
+                        ChangeStatus(orders);
                         break;
                     case 4:
                         return;
@@ -277,6 +325,46 @@
                 if (product.Id == idProduct)
                 {
                     return product;
+                }
+            }
+            return null;
+        }
+        static void ChangeStatus(List<Order> orders)
+        {
+            Console.WriteLine("Promjena statusa\nNarudžbe:");
+            PrintOrders(orders);
+            Order found = FindOrderById(orders);
+            if (found == null)
+            {
+                Console.WriteLine("Narudžba nije nađena!");
+                return;
+            }
+
+            if (found.Status == OrderStatus.Otkazano)
+            {
+                Console.WriteLine("Otkazana narudžba ne može se mijenjati.");
+                return;
+            }
+
+            int choiceStatus = ReadIntegerNumber("Novi status (1 - U obradi, 2 - Poslano, 3 - Dostavljeno, 4 - Otkazano)");
+            while (choiceStatus < 1 || choiceStatus > 4)
+            {
+                Console.WriteLine("Krivi unos");
+                choiceStatus = ReadIntegerNumber("Novi status");
+            }
+            found.ChangeStatus((OrderStatus)(choiceStatus - 1));
+        }
+
+        static Order FindOrderById(List<Order> orders)
+        {
+            int idOrder = ReadIntegerNumber("Unesite id narudžbe");
+            if (idOrder == 0)
+                return null;
+            foreach (var order in orders)
+            {
+                if (order.Id == idOrder)
+                {
+                    return order;
                 }
             }
             return null;

@@ -10,6 +10,10 @@ class Order
     public OrderStatus Status { get; set; }
     public Order(Customer customer, Dictionary<Product, int> items)
     {
+        foreach (var item in items)
+        {
+            item.Key.RemoveAmount(item.Value);
+        }
         Id = ++lastId;
         Customer = customer;
         Items = items;
@@ -24,6 +28,17 @@ class Order
             sum += item.Key.Price * item.Value;
         }
         return sum;
+    }
+    public void ChangeStatus(OrderStatus newStatus)
+    {
+        if (newStatus == OrderStatus.Otkazano)
+        {
+            foreach (var item in Items)
+            {
+                item.Key.AddAmount(item.Value);
+            }
+        }
+        Status = newStatus;
     }
     public void Print()
     {
