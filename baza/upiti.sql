@@ -52,3 +52,41 @@ RETURNS NUMERIC AS $$
 $$ LANGUAGE sql;
 
 SELECT ukupno_potroseno(10);
+
+CREATE INDEX idx_orders_date         ON orders(date_of_order);
+CREATE INDEX idx_order_items_product ON order_items(id_product);
+
+SELECT *
+FROM orders
+WHERE date_of_order >= DATE '2025-01-01'
+  AND date_of_order <  DATE '2026-01-01';
+  
+EXPLAIN ANALYZE
+SELECT *
+FROM orders
+WHERE date_of_order >= DATE '2025-01-01'
+  AND date_of_order <  DATE '2026-01-01';
+
+-- funkcija EXTRACT na stupcu sprječava korištenje indeksa pa baza računa godinu za svaki redak (Seq Scan), 
+-- a raspon na stupcu koristi indeks i čita samo retke iz 2025.
+
+
+SELECT p.name,
+       COUNT(oi.id_product) AS broj_prodaja
+FROM product p
+LEFT JOIN order_items oi ON oi.id_product = p.id
+GROUP BY p.id, p.name
+ORDER BY broj_prodaja DESC;
+
+EXPLAIN ANALYZE
+SELECT p.name,
+       COUNT(oi.id_product) AS broj_prodaja
+FROM product p
+LEFT JOIN order_items oi ON oi.id_product = p.id
+GROUP BY p.id, p.name
+ORDER BY broj_prodaja DESC;
+
+-- stara verzija pretražuje order_items iznova za svaki proizvod,
+-- a nova ga pročita samo jednom i usput izbroji prodaje po proizvodu.
+
+
