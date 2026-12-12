@@ -1,0 +1,40 @@
+1.Što je indeks i kako ubrzava upit? Navedite dva stupca u svojoj bazi na koja biste stavili indeks i objasnite zašto baš na njih.
+
+Indeks je struktura koja ubrzava pretraživanje i dohvat podataka unutra baze podataka. Umjesto da baza čita cijelu tablicu redak po redak, u indeksu brzo pronađe tražene vrijednosti i ode ravno na te retke.
+
+Stavila bih na: 
+- Stupac 'orders.id_customer': često tražimo sve narudžbe jednog kupca i spajamo 'orders' s 'customer'. 
+- Stupac 'order_items.id_product': primarni ključ '(id_order, id_product)' radi pretragu po narudžbi, ali ne i po proizvodu, pa bi za filtriranje proizvoda trebalo čitati cijelu tablicu.
+
+
+2.Objasnite kardinalnost na primjeru iz svoje baze. Na kojem stupcu indeks ima smisla, a na kojem (npr. status narudžbe) često ne pomaže i zašto?
+
+Kardinalnost je broj različitih vrijednosti u stupcu u odnosu na broj redaka. Svi 'id' stupci imaju visoku kardinalnost jer su jedinstveni pa bi za njih indeks imao smisla.
+
+Stupac 'orders.order_status' ima nisku kardinalnost jer može poprimiti samo 4 vrijednost. Upit za status 'Poslano' može vratiti npr. četvrtinu tablice, a čitanje tolikog dijela preko indeksa skuplje je od običnog čitanja cijele tablice. 
+
+
+3.Čemu služi EXPLAIN ANALYZE? Što znači Seq Scan, a što Index Scan u planu izvršavanja i kako po planu vidite da je indeks stvarno pomogao?
+
+EXPLAIN prikazuje plan izvršavanja upita, a ANALYZE upit stvarno izvrši i dodaje stvarno vrijeme i stvarni broj redaka.
+
+Seq Scan čita cijelu tablicu redak po redak i filtrira, dok Indeks Scan pomoću indeksa ide izravno na tražene retke. usporedbom plana prije i poslije CREATE INDEX vidi se da je indeks pomogao: umjesto Seq Scan pojavi se Index Scan, a Execution Time i broj pročitanih redaka se smanje. 
+
+
+4.Zašto ne bi dodali indexe na sve stupce, je li bi to ubrzalo rad cijele baze? Što se događa s INSERT i UPDATE operacijama kad tablica ima puno indeksa?
+
+Indeksi ubrzavaju čitanje, ali usporavaju pisanje. Pri svakoj INSERT i UPDATE operaciji baza mora ažurirati i sve indekse na toj tablici, pa s puno indeksa svaka promjena traje dulje. Indeksi također zauzimaju prostor na disku i u memoriji, a mnogi se nikada ne koriste. Zato indeksiramo samo stupce koji se stvarno često koriste.
+
+
+5.Što je transakcija? Navedite konkretan primjer u ovom webshopu gdje je transakcija obavezna.
+
+Transakcija je skupina operacija koje se izvršavaju kao jedna cjelina po principu sve ili ništa.
+
+U webshopu je obavezna pri kreiranju narudžbe: moramo upisati redak u 'orders', retke u 'order_items' i smanjiti 'product.available'. Ako se veza prekine usred toga, bez transakcije bismo mogli dobiti narudžbu bez smanjenog stanja ili smanjeno stanje bez narudžbe.
+
+
+6.Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
+
+UPDATE i DELETE ne brišu postojeći redak, nego stari redak označe kao nevažeći i stvore novu verziju, jer ga neke druge transakcije možda još uvijek vide. Ti stari redci su "mrtvi" redci.
+
+VACUUM "mrtve" retke čisti i oslobađa njihov prostor za ponovnu upotrebu. Bez čišćenja tablice nepotrebno rastu i upiti postaju sporiji. Autovacuum je pozadinski proces koji to radi automatski kad se nakupi dovoljno mrtvih redaka.
