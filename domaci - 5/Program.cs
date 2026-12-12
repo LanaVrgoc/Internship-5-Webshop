@@ -42,7 +42,15 @@
             }
             return number;
         }
-
+        static double ReadDoubleNumber(string message)
+        {
+            double number;
+            while (!double.TryParse(ReadText(message), out number))
+            {
+                Console.WriteLine("Morate upisati broj.");
+            }
+            return number;
+        }
         static void ShowProductMenu(List<Product> products)
         {
             while (true)
@@ -53,13 +61,13 @@
                 switch (choice)
                 {
                     case 1:
-                        //prikaz
+                        PrintProducts(products);
                         break;
                     case 2:
-                        //dodavanje
+                        AddProduct(products);
                         break;
                     case 3:
-                        //pretrazivanje
+                        //FindProduct(products);
                         break;
                     case 4:
                         return;
@@ -68,6 +76,40 @@
                         break;
                 }
             }
+        }
+        static void PrintProducts(List<Product> products)
+        {
+            foreach (var product in products)
+            {
+                product.Print();
+            }
+        }
+        static void AddProduct(List<Product> products)
+        {
+            Console.WriteLine("Unesite novi prozvod\n");
+            string name = ReadText("Naziv");
+            Category categoryName = InputCategory("Kategorija(1 - Elektronika, 2 - Periferija, 3 - Software, 4 - Ostalo)");
+            double price = ReadDoubleNumber("Cijena");
+            int available = ReadIntegerNumber("Na stanju");
+
+            while (price <= 0)
+                price = ReadDoubleNumber("Cijena mora biti veća od 0. Cijena");
+            while (available < 0)
+                available = ReadIntegerNumber("Količina ne može biti negativna. Na stanju");
+
+            Product NewProduct = new Product(name, categoryName, price, available);
+
+            products.Add(NewProduct);
+        }
+        static Category InputCategory(string message)
+        {
+            int choiceCategory = ReadIntegerNumber(message);
+            while (choiceCategory > 4 || choiceCategory < 0)
+            {
+                Console.WriteLine("Krivi unos");
+                choiceCategory = ReadIntegerNumber(message);
+            }
+            return (Category)(choiceCategory - 1);
         }
     }
 }
