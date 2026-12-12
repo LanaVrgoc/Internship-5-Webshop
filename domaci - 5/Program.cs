@@ -3,8 +3,11 @@
     internal class Program
     {
         static List<Product> products = new List<Product>();
+        static List<Customer> customers = new List<Customer>();
+        static List<Order> orders = new List<Order>();
         static void Main()
         {
+            customers.Add(new Customer("Ana", "Anić"));
             while (true)
             {
                 Console.WriteLine("\nIZBORNIK APLIKACIJE\n\n1 - Proizvodi\n2 - Narudzbe\n3 - Izlaz iz programa\n");
@@ -16,10 +19,9 @@
                         ShowProductMenu(products);
                         break;
                     case 2:
-                        Console.WriteLine("Narudzbe");
+                        ShowOrderMenu(orders, customers, products);
                         break;
                     case 3:
-                        Console.WriteLine("Izlaz");
                         return;
                     default:
                         Console.WriteLine("Krivi unos");
@@ -175,6 +177,109 @@
             }
             if (!check)
                 Console.WriteLine("Nije nadeno!");
+        }
+
+
+
+        static void ShowOrderMenu(List<Order> orders, List<Customer> customers, List<Product> products)
+        {
+            while (true)
+            {
+                Console.WriteLine("\nNARUDŽBE\n1 - Prikaz svih narudžbi\n2 - Dodavanje narudžbi\n3 - Promjena statusa narudžbe\n4 - Povratak na prethodni izbornik");
+                int choice = ReadIntegerNumber("Odaberite");
+
+                switch (choice)
+                {
+                    case 1:
+                        PrintOrders(orders);
+                        break;
+                    case 2:
+                        AddOrder(orders, customers, products);
+                        break;
+                    case 3:
+                        //ChangeStatus(orders);
+                        break;
+                    case 4:
+                        return;
+                    default:
+                        Console.WriteLine("Krivi unos");
+                        break;
+                }
+            }
+        }
+        static void PrintOrders(List<Order> orders)
+        {
+            foreach (var order in orders)
+            {
+                order.Print();
+            }
+        }
+        static void AddOrder(List<Order> orders, List<Customer> customers, List<Product> products)
+        {
+            Console.WriteLine("Unesite novu narudžbu\n");
+
+            Console.WriteLine("Korisnici: ");
+            PrintCustomers(customers);
+            Customer found = FindCustomerById(customers);
+            if (found == null)
+            {
+                Console.WriteLine("Nije nađeno");
+                return;
+            }
+
+            Console.WriteLine("Proizvodi: ");
+            PrintProducts(products);
+            var items = new Dictionary<Product, int>();
+
+            while (true)
+            {
+                Product newProduct = FindProductById(products);
+                if (newProduct == null)
+                    break;
+
+                int quantity = ReadIntegerNumber("Unesite količinu");
+                if (quantity <= 0 || quantity > newProduct.Available)
+                {
+                    Console.WriteLine($"Kriva količina. Dostupno: {newProduct.Available}");
+                    continue;
+                }
+                items.Add(newProduct, quantity);
+            }
+            var newOrder = new Order(found, items);
+            orders.Add(newOrder);
+        }
+        static void PrintCustomers(List<Customer> customers)
+        {
+            foreach (var customer in customers)
+            {
+                customer.Print();
+            }
+        }
+        static Customer FindCustomerById(List<Customer> customers)
+        {
+            int idCustomer = ReadIntegerNumber("Unesite id korisnika");
+            foreach (var customer in customers)
+            {
+                if (customer.Id == idCustomer)
+                {
+                    return customer;
+                }
+            }
+            return null;
+        }
+        static Product FindProductById(List<Product> products)
+        {
+            int idProduct = ReadIntegerNumber("Unesite id proizvoda");
+            if (idProduct == 0)
+                return null;
+            foreach (var product in products)
+            {
+                if (product.Id == idProduct)
+                {
+                    return product;
+                }
+            }
+            return null;
         }
     }
 }

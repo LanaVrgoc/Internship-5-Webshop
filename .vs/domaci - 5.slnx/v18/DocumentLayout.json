@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Korisnik\\source\\repos\\domaci - 5\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|c:\\users\\korisnik\\source\\repos\\domaci - 5\\domaci - 5\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|solutionrelative:domaci - 5\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|c:\\users\\korisnik\\source\\repos\\domaci - 5\\domaci - 5\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|solutionrelative:domaci - 5\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|c:\\users\\korisnik\\source\\repos\\domaci - 5\\domaci - 5\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|solutionrelative:domaci - 5\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|c:\\users\\korisnik\\source\\repos\\domaci - 5\\domaci - 5\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|solutionrelative:domaci - 5\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3B5BB3FB-A261-570A-939F-2ABAE0230077}|domaci - 5\\domaci - 5.csproj|c:\\users\\korisnik\\source\\repos\\domaci - 5\\domaci - 5\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -26,11 +26,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Customer.cs",
               "DocumentMoniker": "C:\\Users\\Korisnik\\source\\repos\\domaci - 5\\domaci - 5\\Customer.cs",
               "RelativeDocumentMoniker": "domaci - 5\\Customer.cs",
@@ -44,7 +44,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Order.cs",
               "DocumentMoniker": "C:\\Users\\Korisnik\\source\\repos\\domaci - 5\\domaci - 5\\Order.cs",
               "RelativeDocumentMoniker": "domaci - 5\\Order.cs",
@@ -53,7 +53,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T13:57:36.34Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -71,13 +70,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Korisnik\\source\\repos\\domaci - 5\\domaci - 5\\Program.cs",
               "RelativeDocumentMoniker": "domaci - 5\\Program.cs",
               "ToolTip": "C:\\Users\\Korisnik\\source\\repos\\domaci - 5\\domaci - 5\\Program.cs",
               "RelativeToolTip": "domaci - 5\\Program.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAYwIMAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAgwBQBAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T13:11:26.063Z",
               "EditorCaption": "",
