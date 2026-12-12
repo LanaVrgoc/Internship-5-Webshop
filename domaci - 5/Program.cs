@@ -1,4 +1,6 @@
-﻿namespace dump_domaci_5
+﻿using static dump_domaci_5.Input;
+
+namespace dump_domaci_5
 {
     internal class Program
     {
@@ -79,42 +81,6 @@
                 { products[8], 5 }
             }));
         }
-        static bool Confirm(string question)
-        {
-            while (true)
-            {
-                string answer = ReadText(question + " (y/n)");
-                if (answer.ToLower() == "y")
-                    return true;
-                else if (answer.ToLower() == "n")
-                    return false;
-                else
-                    return false;
-            }
-        }
-        static string ReadText(string message)
-        {
-            Console.Write(message + ": ");
-            return (Console.ReadLine() ?? "").Trim();
-        }
-        static int ReadIntegerNumber(string message)
-        {
-            int number;
-            while (!int.TryParse(ReadText(message), out number))
-            {
-                Console.WriteLine("Morate upisati broj.");
-            }
-            return number;
-        }
-        static double ReadDoubleNumber(string message)
-        {
-            double number;
-            while (!double.TryParse(ReadText(message), out number))
-            {
-                Console.WriteLine("Morate upisati broj.");
-            }
-            return number;
-        }
         static void ShowProductMenu(List<Product> products)
         {
             Console.Clear();
@@ -152,9 +118,9 @@
         static void AddProduct(List<Product> products)
         {
             Console.WriteLine("Unesite novi prozvod\n");
-            string name = ReadText("Naziv");
+            string name =  ReadText("Naziv");
             Category categoryName = InputCategory("Kategorija(1 - Elektronika, 2 - Periferija, 3 - Software, 4 - Ostalo)");
-            double price = ReadDoubleNumber("Cijena");
+            double price =  ReadDoubleNumber("Cijena");
             int available = ReadIntegerNumber("Na stanju");
 
             while (price <= 0)
@@ -162,7 +128,7 @@
             while (available < 0)
                 available = ReadIntegerNumber("Količina ne može biti negativna. Na stanju");
 
-            if (Confirm("Jeste li sigutni da želite dodati korisnika?"))
+            if ( Confirm("Jeste li sigutni da želite dodati korisnika?"))
             {
                 Product NewProduct = new Product(name, categoryName, price, available);
                 products.Add(NewProduct);
@@ -173,20 +139,10 @@
                 Console.WriteLine("Korisnik nije dodan");
             }            
         }
-        static Category InputCategory(string message)
-        {
-            int choiceCategory = ReadIntegerNumber(message);
-            while (choiceCategory > 4 || choiceCategory < 0)
-            {
-                Console.WriteLine("Krivi unos");
-                choiceCategory = ReadIntegerNumber(message);
-            }
-            return (Category)(choiceCategory - 1);
-        }
         static void FindProduct(List<Product> products)
         {
             Console.WriteLine("1 - Pretraživanje po id-ju\n2 - Pretraživanje po nazivu\n3 - Pretraživanje po kategoriji");
-            int choice = ReadIntegerNumber("Odaberite");
+            int choice =ReadIntegerNumber("Odaberite");
             switch (choice)
             {
                 case 1:
@@ -220,7 +176,7 @@
         }
         static void FindByName(List<Product> products)
         {
-            string name = ReadText("Unesite naziv");
+            string name =  ReadText("Unesite naziv");
             bool check = false;
             foreach (var product in products)
             {
@@ -313,8 +269,17 @@
                 }
                 items.Add(newProduct, quantity);
             }
-            var newOrder = new Order(found, items);
-            orders.Add(newOrder);
+            if( Confirm("Jeste sigurni da želite dodati narudžbu?"))
+            {
+                var newOrder = new Order(found, items);
+                orders.Add(newOrder);
+                Console.WriteLine("Narudžba dodana");
+            }
+            else
+            {
+                Console.WriteLine("Narudžba nije dodana");
+            }
+            
         }
         static void PrintCustomers(List<Customer> customers)
         {
@@ -372,9 +337,17 @@
                 Console.WriteLine("Krivi unos");
                 choiceStatus = ReadIntegerNumber("Novi status");
             }
-            found.ChangeStatus((OrderStatus)(choiceStatus - 1));
+            if( Confirm("Jeste li sigurni da želite urediti status narudžbe?"))
+            {
+                found.ChangeStatus((OrderStatus)(choiceStatus - 1));
+                Console.WriteLine("Status promijenjen");
+            }
+            else
+            {
+                Console.WriteLine("Status nije promijenjen");
+            }
+            
         }
-
         static Order FindOrderById(List<Order> orders)
         {
             int idOrder = ReadIntegerNumber("Unesite id narudžbe");
